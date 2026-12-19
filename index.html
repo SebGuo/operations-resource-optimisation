@@ -1509,6 +1509,8 @@ const el=id=>document.getElementById(id);
 const academic=['#c8102e','#273a50','#66869a','#bb7116'];
 const catalog={"05":["Capacity","Operations strategy","Network capacity","& operating cost","Which facilities should open, and how much spare capacity is worth paying for?","15 customers · 10 candidate sites · 19 scenarios","A UPF-BSM group assignment with independent extensions. Each scenario re-optimises the network. The original problem specifies cost units without a currency."]};
 const keys=Object.keys(catalog);
+// Keep the published numeric fragments and data keys stable for existing bookmarks.
+const caseCode = { '04':'A01', '05':'A02', '06':'A03', '07':'A04', '08':'A05', '09':'A06' };
 const payload=JSON.parse(el("payload").textContent);
 // Five diagrammatic frontispieces. No quantitative scale is implied.
 function plate(id) {
@@ -1752,14 +1754,14 @@ function plate(id) {
 function show(id){
   const [A,B,C,D]=id==='06'?['#60dcff','#b599ff','#598eff','#ffb67e']:academic;
   const [short,discipline,first,second,question,source,notes]=catalog[id];
-  el('caseNo').textContent='UPF / '+id;
+  el('caseNo').textContent='UPF / '+caseCode[id];
   el('discipline').textContent=discipline;
   el('title').innerHTML=first+' <em>'+second+'</em>';
   el('question').textContent=question;
   el('plate').innerHTML=id==='06'?'':plate(id);
   el('notes').textContent=notes;
   el('source').textContent=source;
-  document.title=first+' '+second+' | UPF '+id+' · Sebastian Guo';
+  document.title=first+' '+second+' | UPF '+caseCode[id]+' · Sebastian Guo';
   let page=0, exportRows=[];
   const data=keys.length===1 ? payload : payload[id];
   const fmt = (x, d = 0) =>
@@ -1879,7 +1881,7 @@ el("export").onclick = () => {
   const u = URL.createObjectURL(new Blob(["\ufeff" + body], { type: "text/csv;charset=utf-8" }));
   const link = document.createElement("a");
   link.href = u;
-  link.download = "UPF-" + id + "-" + (page + 1) + ".csv";
+  link.download = "UPF-" + caseCode[id] + "-" + (page + 1) + ".csv";
   link.click();
   setTimeout(() => URL.revokeObjectURL(u), 1500);
 };
@@ -2145,7 +2147,8 @@ break;
   }
 }
 function route(){
-  const req=location.hash.slice(1);
+  const fragment=location.hash.slice(1);
+  const req=keys.find(k=>caseCode[k]===fragment.toUpperCase()) || fragment;
   const id=keys.includes(req) ? req : (keys.length===1 ? keys[0] : 'index');
   if(el('choose')){
    document.querySelectorAll('#collection a').forEach(a=>a.setAttribute('aria-current',a.hash==='#'+id?'page':'false'));

@@ -1,4 +1,4 @@
-[Sebastian Guo](https://github.com/SebGuo) &nbsp; / &nbsp; **UPF / 05** &nbsp; / &nbsp; Operations strategy
+[Sebastian Guo](https://github.com/SebGuo) &nbsp; / &nbsp; **A02** &nbsp; / &nbsp; Operations strategy
 
 # Operations Strategy & Resource Optimisation
 
