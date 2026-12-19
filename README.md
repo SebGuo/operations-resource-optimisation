@@ -1,4 +1,4 @@
-[Sebastian Guo](https://github.com/SebGuo) &nbsp; / &nbsp; **A02** &nbsp; / &nbsp; Operations strategy
+[Sebastian Guo](https://github.com/SebGuo) &nbsp; / &nbsp; **A02** &nbsp; / &nbsp; Operations strategy &nbsp; / &nbsp; [Case study](https://sebguo.github.io/cases/a02/) · [Portfolio](https://sebguo.github.io/)
 
 # Operations Strategy & Resource Optimisation
 
