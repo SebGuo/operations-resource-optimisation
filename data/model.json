@@ -1,0 +1,10 @@
+{
+  "n_train": 72,
+  "n_test": 18,
+  "linear_cv_mse": 369.19466,
+  "tree_cv_mse": 425.9685,
+  "test_mse": 238.14582,
+  "intercept": 318.8647702926724,
+  "fixed_slope": 0.020267115710292334,
+  "count_slope": 4.440948470171743
+}

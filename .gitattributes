@@ -1,0 +1,4 @@
+# The offline report is generated from analytical code and a display template.
+index.html linguist-generated=true
+template.html linguist-documentation=true
+*.sql linguist-detectable=true linguist-language=SQL
